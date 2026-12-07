@@ -7,14 +7,15 @@ services:
     user: "${BRIDGEHEAD_UID}:${BRIDGEHEAD_GID}"
     environment:
       APP_SETTING_FHIR_URL: http://bridgehead-bbmri-blaze:8080/fhir
+      APP_BASE_PATH: ${DATA_QUALITY_APP_BASE_PATH}
       REPORTING_SERVER_URL: ${DATA_QUALITY_SERVER_URL}
       REPORTING_SERVER_NAME: ${DATA_QUALITY_SERVER_NAME}
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.data_quality_agent_bbmri.rule=PathPrefix(`/bbmri-data-quality-agent`)"
+      - "traefik.http.routers.data_quality_agent_bbmri.rule=PathPrefix(`${DATA_QUALITY_APP_BASE_PATH}`)"
       - "traefik.http.services.data_quality_agent_bbmri.loadbalancer.server.port=8081"
       - "traefik.http.routers.data_quality_agent_bbmri.tls=true"
-      - "traefik.http.middlewares.data_quality_agent_bbmri_strip.stripprefix.prefixes=/bbmri-data-quality-agent"
+      - "traefik.http.middlewares.data_quality_agent_bbmri_strip.stripprefix.prefixes=${DATA_QUALITY_APP_BASE_PATH}"
       - "traefik.http.routers.data_quality_agent_bbmri.middlewares=data_quality_agent_bbmri_strip,auth"
     depends_on:
       - "blaze"

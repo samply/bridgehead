@@ -83,18 +83,31 @@ done
 # Check docker updates
 log "INFO" "Checking for updates to running docker images ..."
 docker_updated="false"
+missing_images=""
 for IMAGE in $($COMPOSE -p $PROJECT -f ./minimal/docker-compose.yml -f ./$PROJECT/docker-compose.yml $OVERRIDE config | grep "image:" | sed -e 's_^.*image: \(.*\).*$_\1_g; s_\"__g'); do
   log "INFO" "Checking for Updates of Image: $IMAGE"
-  if docker pull $IMAGE | grep "Downloaded newer image"; then
-    CHANGE="Image $IMAGE updated."
-    CHANGES+="- $CHANGE\n"
-    log "INFO" "$CHANGE"
-    docker_updated="true"
+  if PULL_OUT="$(docker pull $IMAGE 2>&1)"; then
+    if echo "$PULL_OUT" | grep "Downloaded newer image"; then
+      CHANGE="Image $IMAGE updated."
+      CHANGES+="- $CHANGE\n"
+      log "INFO" "$CHANGE"
+      docker_updated="true"
+    fi
+  elif docker image inspect $IMAGE &> /dev/null; then
+    log "WARN" "Unable to pull image $IMAGE, the local copy will be used: $(echo "$PULL_OUT" | tail -n 1)"
+  else
+    report_error log "Unable to pull image $IMAGE and it is not available locally: $(echo "$PULL_OUT" | tail -n 1)"
+    missing_images+=" $IMAGE"
   fi
 done
 
 # If anything is updated, restart service
-if [ $git_updated = "true" ] || [ $docker_updated = "true" ]; then
+if [ -n "$missing_images" ]; then
+  # Restarting now would stop the running bridgehead and fail to start it again, so keep it running.
+  # The next update run retries the pull and restarts once all images are available.
+  RES="Not restarting bridgehead because these images could not be pulled:$missing_images\n$CHANGES"
+  report_error log "$RES"
+elif [ $git_updated = "true" ] || [ $docker_updated = "true" ]; then
   RES="Updates detected, now restarting bridgehead:\n$CHANGES"
   log "INFO" "$RES"
   hc_send log "$RES"

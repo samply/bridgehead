@@ -32,6 +32,8 @@ services:
       - DB_USERNAME=root
       - DB_PASSWORD=${DNPM_MYSQL_ROOT_PASSWORD}
       - DB_DATABASE=auth
+      # See https://github.com/dnpm-dip/deployment/commit/04bdb7503da41ed23ab4f2429765714f5a2bfc40
+      - DB_DRIVER_EXTRA={"allowPublicKeyRetrieval":true}
     labels:
       - "traefik.enable=true"
       - "traefik.http.middlewares.authup-strip.stripprefix.prefixes=/auth/"

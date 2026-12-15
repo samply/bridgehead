@@ -16,7 +16,7 @@ services:
       - "traefik.http.services.data_quality_agent_bbmri.loadbalancer.server.port=8081"
       - "traefik.http.routers.data_quality_agent_bbmri.tls=true"
       - "traefik.http.middlewares.data_quality_agent_bbmri_strip.stripprefix.prefixes=${DATA_QUALITY_APP_BASE_PATH}"
-      - "traefik.http.routers.data_quality_agent_bbmri.middlewares=data_quality_agent_bbmri_strip,auth"
+      - "traefik.http.routers.data_quality_agent_bbmri.middlewares=data_quality_agent_bbmri_strip"
     depends_on:
       - "blaze"
     volumes:

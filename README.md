@@ -447,7 +447,19 @@ DATA_QUALITY_SERVER_NAME=Central Data Quality Server of BBMRI
 
 If these variables are not set, the Data Quality Agent will still run and generate local reports, but no data will be shared externally.
 
-Reports are accessible at `https://<your-host>/bbmri-data-quality-agent` (default credentials are admin:admin, please change it after first login!!).
+Reports are accessible at `https://<your-host>/bbmri-data-quality-agent`. The administrator username is fixed to `admin`. If no administrator password is configured when the module is installed or first started, Bridgehead generates one and stores it in `/etc/bridgehead/bbmri.local.conf` as:
+
+```bash
+DATA_QUALITY_AGENT_ADMIN_PASSWORD=<generated-password>
+```
+
+The configured password is passed to the agent on every start, so changing it in the agent UI is only temporary; the configured value is restored on the next restart. To choose a password yourself, use a single-quoted assignment in `bbmri.local.conf` and restart the Bridgehead:
+
+```bash
+DATA_QUALITY_AGENT_ADMIN_PASSWORD='your-password'
+```
+
+The single quotes prevent characters such as `$` from being expanded when Bridgehead reads the configuration file.
 
 [Official documentation](https://fdqf.bbmri-eric.eu/user/deployment.html)
 

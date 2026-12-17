@@ -28,6 +28,7 @@ This repository is the starting point for any information and tools you will nee
     - [Data Exporter Service](#data-exporter-service)
       - [Data Quality Report](#data-quality-report)
     - [Data Quality Agent](#data-quality-agent)
+    - [Query Explorer (BBMRI only)](#query-explorer-bbmri-only)
 4. [Things you should know](#things-you-should-know)
     - [Auto-Updates](#auto-updates)
     - [Auto-Backups](#auto-backups)
@@ -450,6 +451,23 @@ If these variables are not set, the Data Quality Agent will still run and genera
 Reports are accessible at `https://<your-host>/bbmri-data-quality-agent` (default credentials are admin:admin, please change it after first login!!).
 
 [Official documentation](https://fdqf.bbmri-eric.eu/user/deployment.html)
+
+### Query Explorer (BBMRI only)
+
+Query Explorer lets site operators browse stored CQL query definitions and evaluation metadata in Blaze, and export selected records as JSON.
+
+For a local installation, build the image from the Query Explorer checkout with `docker build -t bridgehead-query-explorer:local .`. For a managed installation, use a tagged image in a registry reachable from the Bridgehead.
+
+Enable the module in `/etc/bridgehead/bbmri.local.conf` and set `QUERY_EXPLORER_IMAGE` to the image available at your site.
+
+```bash
+ENABLE_QUERY_EXPLORER=true
+QUERY_EXPLORER_IMAGE=bridgehead-query-explorer:local
+```
+
+After restarting BBMRI Bridgehead, open `https://<your-host>/bbmri-query-explorer/` and sign in with the existing Bridgehead credentials configured through `LDM_AUTH`. Traefik protects the web interface, API, and JSON exports. The app connects to Blaze on an internal container network and has no published host port.
+
+Execution timings are available for queries with a stored MeasureReport. The Query Explorer repository includes optional Focus instrumentation for recording future Blaze evaluations.
 
 ### OVis (CCP only)
 

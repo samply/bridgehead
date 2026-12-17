@@ -1,0 +1,35 @@
+services:
+  traefik:
+    networks:
+      - default
+      - query_explorer
+  blaze:
+    networks:
+      - default
+      - query_explorer
+  query-explorer:
+    image: "${QUERY_EXPLORER_IMAGE:?Set QUERY_EXPLORER_IMAGE when enabling Query Explorer}"
+    environment:
+      PORT: "8080"
+      APP_BASE_PATH: /bbmri-query-explorer
+      FHIR_URL: http://bridgehead-bbmri-blaze:8080/fhir/
+    networks:
+      - query_explorer
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.bbmri_query_explorer.rule=Path(`/bbmri-query-explorer`) || PathPrefix(`/bbmri-query-explorer/`)"
+      - "traefik.http.routers.bbmri_query_explorer.entrypoints=websecure"
+      - "traefik.http.routers.bbmri_query_explorer.tls=true"
+      - "traefik.http.routers.bbmri_query_explorer.middlewares=auth@docker"
+      - "traefik.http.services.bbmri_query_explorer.loadbalancer.server.port=8080"
+    depends_on:
+      - blaze
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+networks:
+  query_explorer:
+    internal: true

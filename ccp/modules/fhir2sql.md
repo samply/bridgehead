@@ -4,7 +4,7 @@ The Dashboard module is a optional component of the Bridgehead CCP setup. When e
 
 ## Services
 ### fhir2sql
-* Image: docker.verbis.dkfz.de/cache/samply/fhir2sql:latest
+* Image: docker.verbis.dkfz.de/cache/samply/fhir2sql:main
 * Container name: bridgehead-ccp-dashboard-fhir2sql
 * Depends on: dashboard-db
 * Environment variables:

@@ -1,8 +1,11 @@
 FOCUS_TAG=main
 BEAM_TAG=main
+# renovate: datasource=docker depName=samply/blaze
 BLAZE_TAG=1.14
+# renovate: datasource=docker depName=postgres
 POSTGRES_TAG=15.13-alpine
 TEILER_DASHBOARD_TAG=main
 MTBA_TAG=main
+# renovate: datasource=docker depName=ghcr.io/bbmri-cz/data-quality-agent
 DATA_QUALITY_AGENT_TAG=0.1
 OVIS_TAG=main

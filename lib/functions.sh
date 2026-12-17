@@ -134,6 +134,29 @@ fixPermissions() {
 	sudo $CHOWN -R bridgehead /etc/bridgehead /srv/docker/bridgehead
 }
 
+# Display managers (GDM, LightDM, SDDM, ...) offer the users known to AccountsService for
+# login. Marking the bridgehead service account as a system account hides it from the login
+# screen. AccountsService reads its user overrides from /var/lib/AccountsService/users/.
+hide_user_from_login_managers() {
+	local user_file="/var/lib/AccountsService/users/bridgehead"
+
+	if [ ! -d /var/lib/AccountsService/users ]; then
+		# No AccountsService on this host, i.e. no login manager that lists users.
+		return 0
+	fi
+	if [ -f "$user_file" ] && grep -q "^SystemAccount=true$" "$user_file"; then
+		return 0
+	fi
+
+	cat <<EOF > "$user_file"
+[User]
+# Added by the bridgehead installer: bridgehead is a service account, not a login user.
+SystemAccount=true
+EOF
+
+	systemctl try-restart accounts-daemon.service || true
+}
+
 source lib/monitoring.sh
 
 report_error() {

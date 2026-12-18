@@ -1,6 +1,7 @@
 [Unit]
 Description=Bridgehead (%i)
 Requires=docker.service
+After=docker.service
 
 [Service]
 User=bridgehead

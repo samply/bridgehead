@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/samply/dependency-bump/main/samply-renovate.schema.json",
+  customManagers: [
+    {
+      customType: 'regex',
+      description: "Images in */modules/*.yml",
+      managerFilePatterns: ['/(^|/)modules/[^/]+\\.ya?ml$/'],
+      matchStrings: ['image:\\s*["\']?(?<depName>[^\\s"\'$@]+):(?<currentValue>[^\\s"\'$:/]+)'],
+      datasourceTemplate: 'docker',
+    },
+    {
+      customType: 'regex',
+      description: 'Images denoted with a "# renovate: datasource=… depName=…" comment',
+      managerFilePatterns: ['/^versions/[^/]+$/'],
+      matchStrings: ['#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)\\s*\\n[A-Z_]+=(?<currentValue>\\S+)'],
+    },
+  ],
+  packageRules: [
+    {
+      description: 'A Postgres major needs a manual pg_upgrade on every site',
+      matchPackageNames: ['postgres', 'docker.verbis.dkfz.de/cache/postgres'],
+      matchUpdateTypes: ['major'],
+      groupName: 'postgres major',
+      groupSlug: 'postgres',
+      prBodyNotes: ['**WARNING**, do not merge as is: Every site needs its Postgres data migrated first (pg_upgrade, or dump and restore).'],
+    },
+  ],
+}

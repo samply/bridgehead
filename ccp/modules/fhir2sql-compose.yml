@@ -5,7 +5,7 @@ services:
     depends_on:
       - "dashboard-db"
       - "blaze"
-    image: docker.verbis.dkfz.de/cache/samply/fhir2sql:latest
+    image: docker.verbis.dkfz.de/cache/samply/fhir2sql:main
     container_name: bridgehead-ccp-dashboard-fhir2sql
     environment:
       BLAZE_BASE_URL: "http://bridgehead-ccp-blaze:8080"

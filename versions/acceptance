@@ -1,7 +1,8 @@
 FOCUS_TAG=develop
 BEAM_TAG=develop
 BLAZE_TAG=latest
-POSTGRES_TAG=15.13-alpine
+# renovate: datasource=docker depName=postgres
+POSTGRES_TAG=15.20-alpine
 TEILER_DASHBOARD_TAG=develop
 MTBA_TAG=develop
 DATA_QUALITY_AGENT_TAG=latest

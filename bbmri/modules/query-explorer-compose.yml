@@ -8,9 +8,9 @@ services:
       - default
       - query_explorer
   query-explorer:
-    image: "${QUERY_EXPLORER_IMAGE:?Set QUERY_EXPLORER_IMAGE when enabling Query Explorer}"
+    image: docker.verbis.dkfz.de/cache/samply/query-explorer:${QUERY_EXPLORER_TAG}
+    container_name: bridgehead-bbmri-query-explorer
     environment:
-      PORT: "8080"
       APP_BASE_PATH: /bbmri-query-explorer
       FHIR_URL: http://bridgehead-bbmri-blaze:8080/fhir/
     networks:
@@ -22,6 +22,10 @@ services:
       - "traefik.http.routers.bbmri_query_explorer.tls=true"
       - "traefik.http.routers.bbmri_query_explorer.middlewares=auth@docker"
       - "traefik.http.services.bbmri_query_explorer.loadbalancer.server.port=8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
     depends_on:
       - blaze
     read_only: true

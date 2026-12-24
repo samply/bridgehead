@@ -9,3 +9,4 @@ MTBA_TAG=main
 # renovate: datasource=docker depName=ghcr.io/bbmri-cz/data-quality-agent
 DATA_QUALITY_AGENT_TAG=0.8
 OVIS_TAG=main
+QUERY_EXPLORER_TAG=main

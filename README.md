@@ -456,14 +456,13 @@ Reports are accessible at `https://<your-host>/bbmri-data-quality-agent` (defaul
 
 Query Explorer lets site operators browse stored CQL query definitions and evaluation metadata in Blaze, and export selected records as JSON.
 
-For a local installation, build the image from the Query Explorer checkout with `docker build -t bridgehead-query-explorer:local .`. For a managed installation, use a tagged image in a registry reachable from the Bridgehead.
-
-Enable the module in `/etc/bridgehead/bbmri.local.conf` and set `QUERY_EXPLORER_IMAGE` to the image available at your site.
+Enable the module in `/etc/bridgehead/bbmri.local.conf`.
 
 ```bash
 ENABLE_QUERY_EXPLORER=true
-QUERY_EXPLORER_IMAGE=bridgehead-query-explorer:local
 ```
+
+Bridgehead pulls `docker.verbis.dkfz.de/cache/samply/query-explorer:${QUERY_EXPLORER_TAG}`. The active version file (`versions/test`, `versions/acceptance`, or `versions/prod`) sets the tag. All three currently use `main`. You can remove any previous `QUERY_EXPLORER_IMAGE` setting because the module no longer reads it.
 
 After restarting BBMRI Bridgehead, open `https://<your-host>/bbmri-query-explorer/` and sign in with the existing Bridgehead credentials configured through `LDM_AUTH`. Traefik protects the web interface, API, and JSON exports. The app connects to Blaze on an internal container network and has no published host port.
 

@@ -7,5 +7,5 @@ POSTGRES_TAG=15.20-alpine
 TEILER_DASHBOARD_TAG=main
 MTBA_TAG=main
 # renovate: datasource=docker depName=ghcr.io/bbmri-cz/data-quality-agent
-DATA_QUALITY_AGENT_TAG=0.9
+DATA_QUALITY_AGENT_TAG=1.1
 OVIS_TAG=main

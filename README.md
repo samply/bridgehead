@@ -454,7 +454,7 @@ Reports are accessible at `https://<your-host>/bbmri-data-quality-agent` (defaul
 
 ### Query Explorer (BBMRI only)
 
-Query Explorer lets site operators browse stored CQL query definitions and evaluation metadata in Blaze, and export selected records as JSON.
+Query Explorer lets site operators search queries stored in the site's Blaze by text or date. Open a query to inspect its search criteria, original CQL and reconstructed Lens AST. The criteria view can also explain data-quality checks such as missing fields or specimens.
 
 Enable the module in `/etc/bridgehead/bbmri.local.conf`.
 
@@ -462,11 +462,15 @@ Enable the module in `/etc/bridgehead/bbmri.local.conf`.
 ENABLE_QUERY_EXPLORER=true
 ```
 
-Bridgehead pulls `docker.verbis.dkfz.de/cache/samply/query-explorer:${QUERY_EXPLORER_TAG}`. The active version file (`versions/test`, `versions/acceptance`, or `versions/prod`) sets the tag. All three currently use `main`. You can remove any previous `QUERY_EXPLORER_IMAGE` setting because the module no longer reads it.
+Bridgehead pulls `docker.verbis.dkfz.de/cache/samply/query-explorer:${QUERY_EXPLORER_TAG}`. The active version file (`versions/test`, `versions/acceptance`, or `versions/prod`) sets the tag. All three currently use `latest`, the release tag. The `main` branch image is published separately. You can remove any previous `QUERY_EXPLORER_IMAGE` setting because the module no longer reads it.
 
 After restarting BBMRI Bridgehead, open `https://<your-host>/bbmri-query-explorer/` and sign in with the existing Bridgehead credentials configured through `LDM_AUTH`. Traefik protects the web interface, API, and JSON exports. The app connects to Blaze on an internal container network and has no published host port.
 
-Execution timings are available for queries with a stored MeasureReport. The Query Explorer repository includes optional Focus instrumentation for recording future Blaze evaluations.
+The timestamp shows when Blaze stored the Measure. Query Explorer does not report evaluation results or execution times. Repeated searches served from a cache may have no new entry.
+
+Export selected queries or all matching queries, optionally excluding individual records. Each exported Library contains parallel `cql` and `ast` arrays. If a check has no equivalent BBMRI criterion or the original selection is ambiguous, the AST entry is `null` and the CQL remains available. Keep downloads and links containing search terms within the site.
+
+Before deploying, verify that the configured image is available from the Bridgehead host. For the default tag, run `docker pull docker.verbis.dkfz.de/cache/samply/query-explorer:latest`. A local image built with `build.sh` in the Query Explorer checkout uses that same name on the local Docker daemon. Building locally does not publish an image for other sites or automated updates.
 
 ### OVis (CCP only)
 

@@ -21,8 +21,11 @@ if id bridgehead &>/dev/null; then
     log "INFO" "Existing user with id $(id -u bridgehead) will be used by the bridgehead system units."
 else
     log "INFO" "Now creating a system user to own the bridgehead's files."
-    useradd -M -g docker -N bridgehead || fail_and_report ""
+    # -r assigns a system UID (below UID_MIN), so that login managers don't offer
+    # the service account to users at the login screen.
+    useradd -r -M -g docker -N bridgehead || fail_and_report ""
 fi
+hide_user_from_login_managers
 
 # Clone the OpenSource repository of bridgehead
 set +e
